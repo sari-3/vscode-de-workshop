@@ -28,11 +28,17 @@ def read_rentals(path):
 def days_late(rental):
     """Number of whole days a rental was kept beyond its rental_duration."""
     rented = datetime.fromisoformat(rental["rental_date"])
+    try:
+        rental_duration = float(rental["rental_duration"])
+    except (TypeError, ValueError):
+        raise ValueError("rental_duration must be a whole number") from None
+    if not duration.is_integer():
+        raise ValueError("rental_duration must be a whole number")
     if not rental["return_date"]:
         return 0
     returned = datetime.fromisoformat(rental["return_date"])
     days_kept = (returned - rented).days
-    return max(days_kept - int(rental["rental_duration"]), 0)
+    return max(days_kept - int(duration), 0)
 
 
 def fees_by_customer(rentals):
