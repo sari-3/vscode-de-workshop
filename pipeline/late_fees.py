@@ -17,7 +17,7 @@ from pathlib import Path
 
 DATA_FILE = Path(__file__).parent.parent / "data" / "rentals_2022_08.csv"
 LATE_FEE_PER_DAY = 1.00  # pounds per day late, as agreed with the store managers
-
+LATE_FEE_PER_DAY = 1.50
 
 def read_rentals(path):
     """Return the rows of the CSV file as a list of dictionaries."""
